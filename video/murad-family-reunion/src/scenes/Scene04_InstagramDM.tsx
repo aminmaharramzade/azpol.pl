@@ -5,11 +5,9 @@ import { DirectThread, DMSchedule } from "../components/instagram/Direct";
 import { ProfilePage } from "../components/instagram/Profile";
 import { ReelsFeed } from "../components/instagram/Reels";
 import { Murad } from "../components/Murad";
-import { Pill } from "../components/Overlay";
 import { SCREEN_W } from "../components/Phone";
 import { PhoneShot, screenToWorld, Tap } from "../components/PhoneShot";
 import { FLOOR_Y, Room, ROOM_W, SofaBack, SofaFront } from "../components/Sets";
-import { REENACTMENT_LABEL } from "../content";
 import { kf, prog } from "../theme";
 
 /** Message timing (scene-local frames). Matches SFX cues in scripts/build_timeline.py. */
@@ -51,7 +49,6 @@ export const Scene04_InstagramDM: React.FC = () => {
         </Camera>
         <Grade warm={0.14} />
         <Vignette strength={0.5} />
-        <Pill text={REENACTMENT_LABEL} top={260} />
       </AbsoluteFill>
     );
   }
@@ -60,8 +57,11 @@ export const Scene04_InstagramDM: React.FC = () => {
   const dmX = (1 - prog(f, 66, 76)) * SCREEN_W;
   const avatar = screenToWorld(30, 690);
   const msgBtn = screenToWorld(232, 388);
-  const zoom = kf(f, [[0, 1.0], [66, 1.0], [90, 1.25], [366, 1.28]]);
-  const focusY = kf(f, [[0, 960], [66, 960], [90, 990]]);
+  // zoom into the input bar while Murad types, back to the thread when messages arrive
+  const typingZoom = (s: number, e: number) => (f >= s - 8 && f <= e + 10 ? kf(f, [[s - 8, 0], [s + 4, 1], [e, 1], [e + 10, 0]]) : 0);
+  const tz = Math.max(typingZoom(DM_SCHEDULE[0].typeStart, DM_SCHEDULE[0].at), typingZoom(DM_SCHEDULE[2].typeStart, DM_SCHEDULE[2].at));
+  const zoom = kf(f, [[0, 1.0], [66, 1.0], [90, 1.25], [366, 1.28]]) + tz * 0.45;
+  const focusY = kf(f, [[0, 960], [66, 960], [90, 990]]) + tz * 250;
 
   return (
     <AbsoluteFill>
@@ -83,7 +83,6 @@ export const Scene04_InstagramDM: React.FC = () => {
         <Tap x={msgBtn.x} y={msgBtn.y} t={(f - 58) / 12} />
       </Camera>
       <Vignette strength={0.4} />
-      <Pill text={REENACTMENT_LABEL} top={260} opacity={prog(f, 70, 82)} />
     </AbsoluteFill>
   );
 };

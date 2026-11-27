@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remotion";
 import timeline from "./timeline.json";
-import { FadeIn, Pill, Subtitles } from "./components/Overlay";
+import { BrandWipe, Pill, PunchIn, Subtitles } from "./components/Overlay";
 import { SPONSORED } from "./content";
 import { Scene01_Introduction } from "./scenes/Scene01_Introduction";
 import { Scene02_Family } from "./scenes/Scene02_Family";
@@ -19,7 +19,7 @@ const SCENES: Record<string, React.FC> = {
   Scene06_Ending,
 };
 
-const XFADE = 10; // frames of cross-fade between scenes
+const XFADE = 2; // scenes overlap by 2 frames; the brand wipe covers the cut
 
 export const Main: React.FC<{ preview?: boolean }> = ({ preview }) => {
   const { fps } = useVideoConfig();
@@ -32,10 +32,15 @@ export const Main: React.FC<{ preview?: boolean }> = ({ preview }) => {
         const dur = Math.round((s.end - s.start) * fps) + (i < timeline.scenes.length - 1 ? XFADE : 0);
         return (
           <Sequence key={s.id} from={from} durationInFrames={dur} name={s.id}>
-            {i === 0 ? <C /> : <FadeIn frames={XFADE}><C /></FadeIn>}
+            {i === 0 ? <C /> : <PunchIn><C /></PunchIn>}
           </Sequence>
         );
       })}
+      {timeline.scenes.slice(1).map((s) => (
+        <Sequence key={`w${s.id}`} from={Math.round(s.start * fps) - 8} durationInFrames={18}>
+          <BrandWipe />
+        </Sequence>
+      ))}
       <Subtitles hideFrom={endScene.start} raiseUntil={4.6} />
       {SPONSORED && <Pill text="Reklam · Əməkdaşlıq" top={1600} />}
       <Audio src={staticFile("assets/audio/bed.wav")} />

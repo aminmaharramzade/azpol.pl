@@ -84,3 +84,42 @@ export const FadeIn: React.FC<{ frames?: number; children: React.ReactNode; colo
   const frame = useCurrentFrame();
   return <AbsoluteFill style={{ opacity: interpolate(frame, [0, frames], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
 };
+
+/** Typewriter text: reveals characters from `start` at `cps` chars/sec, with blinking caret. */
+export const typed = (text: string, frame: number, start: number, cps = 32, fps = 30) => {
+  const n = Math.max(0, Math.floor(((frame - start) / fps) * cps));
+  return text.slice(0, Math.min(text.length, n));
+};
+
+export const Caret: React.FC<{ frame: number; color?: string; show?: boolean }> = ({ frame, color = BRAND.red, show = true }) =>
+  show ? <span style={{ display: "inline-block", width: "0.08em", height: "0.95em", marginLeft: "0.05em", verticalAlign: "-0.1em", background: color, opacity: Math.floor(frame / 8) % 2 === 0 ? 1 : 0.2 }} /> : null;
+
+/**
+ * Scene entrance: quick punch-in (scale + blur) instead of a plain cross-fade, plus a
+ * brand-coloured diagonal wipe that covers the cut.
+ */
+export const PunchIn: React.FC<{ children: React.ReactNode; frames?: number }> = ({ children, frames = 12 }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [0, frames], [0, 1], { extrapolateRight: "clamp" });
+  const e = 1 - Math.pow(1 - p, 3);
+  return (
+    <AbsoluteFill style={{ opacity: Math.min(1, p * 2.2), transform: `scale(${1.14 - 0.14 * e}) rotate(${(1 - e) * -1.2}deg)`, filter: p < 1 ? `blur(${(1 - e) * 10}px)` : undefined }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+export const BrandWipe: React.FC = () => {
+  const frame = useCurrentFrame(); // 0…16 around the cut (cut at 8)
+  const bar = (delay: number, color: string, w: number) => {
+    const x = interpolate(frame, [delay, delay + 14], [-1600, 1600], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return <div style={{ position: "absolute", top: -400, left: 0, width: w, height: 2800, background: color, transform: `translateX(${x}px) rotate(18deg)`, transformOrigin: "center" }} />;
+  };
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      {bar(0, BRAND.navy, 900)}
+      {bar(2, BRAND.red, 120)}
+      {bar(3, BRAND.white, 26)}
+    </AbsoluteFill>
+  );
+};

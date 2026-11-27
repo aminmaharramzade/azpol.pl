@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "totalSeconds": 64.6,
+ "totalSeconds": 65.0,
  "scenes": [
   {
    "id": "Scene01_Introduction",
@@ -30,771 +30,1105 @@
   {
    "id": "Scene06_Ending",
    "start": 54.6,
-   "end": 64.6
+   "end": 65.0
   }
  ],
  "vo": [
   {
    "srcStart": 0.0,
-   "srcEnd": 13.04,
+   "srcEnd": 12.34,
    "at": 0.6
   },
   {
-   "srcStart": 13.04,
-   "srcEnd": 23.6,
+   "srcStart": 12.34,
+   "srcEnd": 22.9,
    "at": 14.0
   },
   {
-   "srcStart": 23.6,
-   "srcEnd": 31.31,
+   "srcStart": 22.9,
+   "srcEnd": 30.76,
    "at": 24.7
   },
   {
-   "srcStart": 31.31,
-   "srcEnd": 37.0,
-   "at": 33.3
+   "srcStart": 30.76,
+   "srcEnd": 36.86,
+   "at": 33.2
   },
   {
-   "srcStart": 37.0,
-   "srcEnd": 43.25,
+   "srcStart": 36.86,
+   "srcEnd": 42.84,
    "at": 39.9
   },
   {
-   "srcStart": 43.25,
-   "srcEnd": 50.77,
-   "at": 46.6
+   "srcStart": 42.84,
+   "srcEnd": 50.41,
+   "at": 46.7
   },
   {
-   "srcStart": 50.77,
-   "srcEnd": 55.47,
+   "srcStart": 50.41,
+   "srcEnd": 55.98,
    "at": 54.6
   },
   {
-   "srcStart": 55.47,
-   "srcEnd": 59.7,
-   "at": 59.6
+   "srcStart": 55.98,
+   "srcEnd": 59.9,
+   "at": 60.5
   }
  ],
  "subtitles": [
   {
-   "start": 0.753,
-   "end": 1.88,
+   "start": 0.6,
+   "end": 2.16,
    "words": [
     {
      "t": "Bu,",
-     "hl": false
+     "hl": false,
+     "s": 0.6
     },
     {
      "t": "Muraddır.",
-     "hl": false
+     "hl": false,
+     "s": 1.16
     }
    ]
   },
   {
-   "start": 1.92,
-   "end": 4.37,
+   "start": 2.2,
+   "end": 4.6,
    "words": [
     {
      "t": "O,",
-     "hl": false
+     "hl": false,
+     "s": 2.2
     },
     {
      "t": "işləmək",
-     "hl": false
+     "hl": false,
+     "s": 2.52
     },
     {
      "t": "üçün",
-     "hl": false
+     "hl": false,
+     "s": 2.92
     },
     {
      "t": "Polşaya",
-     "hl": true
+     "hl": true,
+     "s": 3.28
     },
     {
      "t": "gəlmişdi.",
-     "hl": false
+     "hl": false,
+     "s": 3.64
     }
    ]
   },
   {
-   "start": 4.827,
-   "end": 6.853,
+   "start": 4.64,
+   "end": 6.88,
    "words": [
     {
      "t": "Hər",
-     "hl": false
+     "hl": false,
+     "s": 4.64
     },
     {
      "t": "gün",
-     "hl": false
+     "hl": false,
+     "s": 4.84
     },
     {
      "t": "işdən",
-     "hl": false
+     "hl": false,
+     "s": 5.08
     },
     {
      "t": "yorğun",
-     "hl": false
+     "hl": false,
+     "s": 5.48
     },
     {
      "t": "qayıdırdı.",
-     "hl": false
+     "hl": false,
+     "s": 5.84
     }
    ]
   },
   {
-   "start": 6.893,
-   "end": 8.288,
+   "start": 6.92,
+   "end": 8.28,
    "words": [
     {
      "t": "Amma",
-     "hl": false
+     "hl": false,
+     "s": 6.92
     },
     {
      "t": "onun",
-     "hl": false
+     "hl": false,
+     "s": 7.16
     },
     {
      "t": "üçün",
-     "hl": false
+     "hl": false,
+     "s": 7.4
     },
     {
      "t": "ən",
-     "hl": false
+     "hl": false,
+     "s": 7.68
     },
     {
      "t": "çətin",
-     "hl": false
+     "hl": false,
+     "s": 7.88
     }
    ]
   },
   {
-   "start": 8.328,
-   "end": 10.55,
+   "start": 8.32,
+   "end": 10.28,
    "words": [
     {
      "t": "olan",
-     "hl": false
+     "hl": false,
+     "s": 8.32
     },
     {
      "t": "iş",
-     "hl": false
+     "hl": false,
+     "s": 8.56
     },
     {
      "t": "yorğunluğu",
-     "hl": false
+     "hl": false,
+     "s": 8.76
     },
     {
-     "t": "deyildi...",
-     "hl": false
+     "t": "deyildi.",
+     "hl": false,
+     "s": 9.4
     }
    ]
   },
   {
-   "start": 10.59,
-   "end": 13.27,
+   "start": 10.32,
+   "end": 13.13,
    "words": [
     {
      "t": "Ailəsindən",
-     "hl": true
+     "hl": true,
+     "s": 10.32
     },
     {
      "t": "uzaqda",
-     "hl": false
+     "hl": false,
+     "s": 11.04
     },
     {
      "t": "yaşamaq",
-     "hl": false
+     "hl": false,
+     "s": 11.44
     },
     {
      "t": "idi.",
-     "hl": false
+     "hl": false,
+     "s": 11.88
     }
    ]
   },
   {
-   "start": 14.035,
-   "end": 15.375,
+   "start": 14.02,
+   "end": 15.46,
    "words": [
     {
      "t": "Hər",
-     "hl": false
+     "hl": false,
+     "s": 14.02
     },
     {
      "t": "axşam",
-     "hl": false
+     "hl": false,
+     "s": 14.22
     },
     {
      "t": "həyat",
-     "hl": false
+     "hl": false,
+     "s": 14.567
     },
     {
      "t": "yoldaşı",
-     "hl": false
+     "hl": false,
+     "s": 14.86
     },
     {
      "t": "ilə",
-     "hl": false
+     "hl": false,
+     "s": 15.3
     }
    ]
   },
   {
-   "start": 15.415,
-   "end": 17.788,
+   "start": 15.5,
+   "end": 18.047,
    "words": [
     {
      "t": "danışır,",
-     "hl": false
+     "hl": false,
+     "s": 15.5
     },
     {
      "t": "uşağını",
-     "hl": false
+     "hl": false,
+     "s": 16.22
     },
     {
      "t": "görmək",
-     "hl": false
+     "hl": false,
+     "s": 16.62
     },
     {
      "t": "üçün",
-     "hl": false
+     "hl": false,
+     "s": 17.02
     },
     {
      "t": "səbirsizliklə",
-     "hl": false
+     "hl": false,
+     "s": 17.26
     }
    ]
   },
   {
-   "start": 17.828,
-   "end": 18.988,
+   "start": 18.087,
+   "end": 19.22,
    "words": [
     {
      "t": "gözləyirdi.",
-     "hl": false
+     "hl": false,
+     "s": 18.087
     }
    ]
   },
   {
-   "start": 19.028,
-   "end": 20.435,
+   "start": 19.26,
+   "end": 20.58,
    "words": [
     {
      "t": "Amma",
-     "hl": false
+     "hl": false,
+     "s": 19.26
     },
     {
      "t": "bir",
-     "hl": false
+     "hl": false,
+     "s": 19.58
     },
     {
      "t": "sual",
-     "hl": false
+     "hl": false,
+     "s": 19.74
     },
     {
      "t": "onu",
-     "hl": false
+     "hl": false,
+     "s": 20.06
     },
     {
      "t": "daim",
-     "hl": false
+     "hl": false,
+     "s": 20.38
     }
    ]
   },
   {
-   "start": 20.475,
-   "end": 21.725,
+   "start": 20.62,
+   "end": 21.87,
    "words": [
     {
      "t": "düşündürürdü:",
-     "hl": false
+     "hl": false,
+     "s": 20.62
     }
    ]
   },
   {
-   "start": 21.927,
-   "end": 24.565,
+   "start": 22.06,
+   "end": 24.693,
    "words": [
     {
      "t": "Ailəmi",
-     "hl": true
+     "hl": true,
+     "s": 22.06
     },
     {
      "t": "Polşaya",
-     "hl": true
+     "hl": true,
+     "s": 22.58
     },
     {
      "t": "necə",
-     "hl": false
+     "hl": false,
+     "s": 22.993
     },
     {
      "t": "gətirə",
-     "hl": false
+     "hl": false,
+     "s": 23.22
     },
     {
      "t": "bilərəm?",
-     "hl": false
+     "hl": false,
+     "s": 23.58
     }
    ]
   },
   {
-   "start": 25.068,
-   "end": 26.988,
+   "start": 24.733,
+   "end": 26.8,
    "words": [
     {
      "t": "Bir",
-     "hl": false
+     "hl": false,
+     "s": 24.733
     },
     {
      "t": "gün",
-     "hl": false
+     "hl": false,
+     "s": 24.92
     },
     {
      "t": "Instagram-da",
-     "hl": true
+     "hl": true,
+     "s": 25.44
     },
     {
      "t": "qarşısına",
-     "hl": false
+     "hl": false,
+     "s": 25.933
     },
     {
      "t": "ailə",
-     "hl": true
+     "hl": true,
+     "s": 26.64
     }
    ]
   },
   {
-   "start": 27.028,
-   "end": 30.248,
+   "start": 26.84,
+   "end": 30.08,
    "words": [
     {
      "t": "birləşməsi",
-     "hl": true
+     "hl": true,
+     "s": 26.84
     },
     {
      "t": "haqqında",
-     "hl": false
+     "hl": false,
+     "s": 27.48
     },
     {
      "t": "məlumatlandırıcı",
-     "hl": false
+     "hl": false,
+     "s": 28.0
     },
     {
      "t": "video",
-     "hl": false
+     "hl": false,
+     "s": 28.92
     },
     {
      "t": "çıxdı.",
-     "hl": false
+     "hl": false,
+     "s": 29.24
     }
    ]
   },
   {
-   "start": 30.288,
-   "end": 32.657,
+   "start": 30.12,
+   "end": 32.69,
    "words": [
     {
      "t": "Murad",
-     "hl": false
+     "hl": false,
+     "s": 30.12
     },
     {
      "t": "diqqətlə",
-     "hl": false
+     "hl": false,
+     "s": 30.52
     },
     {
      "t": "baxmağa",
-     "hl": false
+     "hl": false,
+     "s": 31.053
     },
     {
      "t": "başladı.",
-     "hl": false
+     "hl": false,
+     "s": 31.44
     }
    ]
   },
   {
-   "start": 33.372,
-   "end": 35.416,
+   "start": 33.24,
+   "end": 35.44,
    "words": [
     {
      "t": "O,",
-     "hl": false
+     "hl": false,
+     "s": 33.24
     },
     {
      "t": "Elxan",
-     "hl": false
+     "hl": false,
+     "s": 33.56
     },
     {
      "t": "Niftəliyevin",
-     "hl": false
+     "hl": false,
+     "s": 33.88
     },
     {
      "t": "profilinə",
-     "hl": false
+     "hl": false,
+     "s": 34.68
     },
     {
      "t": "daxil",
-     "hl": false
+     "hl": false,
+     "s": 35.08
     }
    ]
   },
   {
-   "start": 35.456,
-   "end": 37.232,
+   "start": 35.48,
+   "end": 37.36,
    "words": [
     {
      "t": "oldu,",
-     "hl": false
+     "hl": false,
+     "s": 35.48
     },
     {
      "t": "mesaj",
-     "hl": false
+     "hl": false,
+     "s": 36.16
     },
     {
      "t": "yazdı",
-     "hl": false
+     "hl": false,
+     "s": 36.52
     },
     {
      "t": "və",
-     "hl": false
+     "hl": false,
+     "s": 37.0
     },
     {
      "t": "öz",
-     "hl": false
+     "hl": false,
+     "s": 37.24
     }
    ]
   },
   {
-   "start": 37.272,
-   "end": 39.915,
+   "start": 37.4,
+   "end": 39.49,
    "words": [
     {
      "t": "vəziyyətini",
-     "hl": false
+     "hl": false,
+     "s": 37.4
     },
     {
      "t": "izah",
-     "hl": false
+     "hl": false,
+     "s": 37.96
     },
     {
      "t": "etdi.",
-     "hl": false
+     "hl": false,
+     "s": 38.28
     }
    ]
   },
   {
-   "start": 39.955,
-   "end": 42.246,
+   "start": 39.96,
+   "end": 42.44,
    "words": [
     {
      "t": "Elxanla",
-     "hl": false
+     "hl": false,
+     "s": 39.96
     },
     {
      "t": "əlaqə",
-     "hl": false
+     "hl": false,
+     "s": 40.4
     },
     {
      "t": "saxlayaraq",
-     "hl": false
+     "hl": false,
+     "s": 40.8
     },
     {
      "t": "ailə",
-     "hl": true
+     "hl": true,
+     "s": 41.6
     },
     {
      "t": "birləşməsi",
-     "hl": true
+     "hl": true,
+     "s": 41.84
     }
    ]
   },
   {
-   "start": 42.286,
-   "end": 44.566,
+   "start": 42.48,
+   "end": 44.6,
    "words": [
     {
      "t": "prosesi",
-     "hl": false
+     "hl": false,
+     "s": 42.48
     },
     {
      "t": "haqqında",
-     "hl": false
+     "hl": false,
+     "s": 42.92
     },
     {
      "t": "daha",
-     "hl": false
+     "hl": false,
+     "s": 43.48
     },
     {
      "t": "ətraflı",
-     "hl": false
+     "hl": false,
+     "s": 43.72
     },
     {
      "t": "məlumat",
-     "hl": true
+     "hl": true,
+     "s": 44.187
     }
    ]
   },
   {
-   "start": 44.606,
-   "end": 46.252,
+   "start": 44.64,
+   "end": 46.09,
    "words": [
     {
      "t": "almağa",
-     "hl": false
+     "hl": false,
+     "s": 44.64
     },
     {
      "t": "başladı.",
-     "hl": false
+     "hl": false,
+     "s": 44.96
     }
    ]
   },
   {
-   "start": 46.722,
-   "end": 48.672,
+   "start": 46.74,
+   "end": 48.9,
    "words": [
     {
      "t": "Murad",
-     "hl": false
+     "hl": false,
+     "s": 46.74
     },
     {
      "t": "öz",
-     "hl": false
+     "hl": false,
+     "s": 47.14
     },
     {
      "t": "vəziyyətinə",
-     "hl": false
+     "hl": false,
+     "s": 47.3
     },
     {
      "t": "uyğun",
-     "hl": false
+     "hl": false,
+     "s": 47.94
     },
     {
      "t": "məlumatları",
-     "hl": false
+     "hl": false,
+     "s": 48.22
     }
    ]
   },
   {
-   "start": 48.712,
-   "end": 51.492,
+   "start": 48.94,
+   "end": 51.82,
    "words": [
     {
      "t": "öyrənməyə,",
-     "hl": false
+     "hl": false,
+     "s": 48.94
     },
     {
      "t": "lazımi",
-     "hl": false
+     "hl": false,
+     "s": 49.86
     },
     {
      "t": "sənədləri",
-     "hl": true
+     "hl": true,
+     "s": 50.26
     },
     {
      "t": "toplamağa",
-     "hl": false
+     "hl": false,
+     "s": 50.9
     },
     {
      "t": "və",
-     "hl": false
+     "hl": false,
+     "s": 51.54
     }
    ]
   },
   {
-   "start": 51.532,
-   "end": 54.302,
+   "start": 51.86,
+   "end": 54.51,
    "words": [
     {
      "t": "müraciət",
-     "hl": false
+     "hl": false,
+     "s": 51.86
     },
     {
      "t": "prosesini",
-     "hl": false
+     "hl": false,
+     "s": 52.34
     },
     {
      "t": "anlamağa",
-     "hl": false
+     "hl": false,
+     "s": 52.9
     },
     {
      "t": "başladı.",
-     "hl": false
+     "hl": false,
+     "s": 53.34
     }
    ]
   },
   {
-   "start": 54.659,
-   "end": 56.852,
+   "start": 54.617,
+   "end": 57.07,
    "words": [
     {
      "t": "Bəzən",
-     "hl": false
+     "hl": false,
+     "s": 54.617
     },
     {
      "t": "insanın",
-     "hl": false
+     "hl": false,
+     "s": 55.11
     },
     {
      "t": "həyatını",
-     "hl": false
+     "hl": false,
+     "s": 55.497
     },
     {
      "t": "dəyişən",
-     "hl": false
+     "hl": false,
+     "s": 56.03
     },
     {
-     "t": "şey...",
-     "hl": false
+     "t": "şey,",
+     "hl": false,
+     "s": 56.51
     }
    ]
   },
   {
-   "start": 56.892,
-   "end": 58.92,
+   "start": 57.11,
+   "end": 59.27,
    "words": [
     {
      "t": "sadəcə",
-     "hl": false
+     "hl": false,
+     "s": 57.11
     },
     {
      "t": "qarşısına",
-     "hl": false
+     "hl": false,
+     "s": 57.51
     },
     {
      "t": "çıxan",
-     "hl": false
+     "hl": false,
+     "s": 58.07
     },
     {
      "t": "düzgün",
-     "hl": true
+     "hl": true,
+     "s": 58.43
     },
     {
      "t": "məlumat",
-     "hl": true
+     "hl": true,
+     "s": 58.79
     }
    ]
   },
   {
-   "start": 58.96,
-   "end": 59.482,
+   "start": 59.31,
+   "end": 60.36,
    "words": [
     {
      "t": "olur.",
-     "hl": false
+     "hl": false,
+     "s": 59.31
     }
    ]
   },
   {
-   "start": 60.71,
-   "end": 62.83,
+   "start": 60.6,
+   "end": 61.85,
    "words": [
     {
      "t": "AZPOL.PL",
-     "hl": true
-    },
-    {
-     "t": "—",
-     "hl": false
-    },
-    {
-     "t": "Polşada,",
-     "hl": false
+     "hl": true,
+     "s": 60.6
     }
    ]
   },
   {
-   "start": 62.87,
-   "end": 64.027,
+   "start": 62.36,
+   "end": 64.61,
    "words": [
     {
+     "t": "—",
+     "hl": false,
+     "s": 62.36
+    },
+    {
+     "t": "Polşada,",
+     "hl": false,
+     "s": 62.52
+    },
+    {
      "t": "öz",
-     "hl": false
+     "hl": false,
+     "s": 63.4
     },
     {
      "t": "dilimizdə.",
-     "hl": false
+     "hl": false,
+     "s": 63.6
     }
    ]
   }
  ],
  "sfx": [
   {
+   "name": "whoosh",
+   "at": 13.8,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 24.5,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 32.599999999999994,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 46.4,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 54.4,
+   "dur": null
+  },
+  {
    "name": "door",
-   "at": 3.9
+   "at": 3.9,
+   "dur": null
   },
   {
    "name": "keys",
-   "at": 6.2
+   "at": 6.2,
+   "dur": null
   },
   {
    "name": "jacket",
-   "at": 7.6
+   "at": 7.6,
+   "dur": null
   },
   {
    "name": "sofa",
-   "at": 8.9
+   "at": 8.9,
+   "dur": null
   },
   {
    "name": "call_ring",
-   "at": 17.0
+   "at": 17.0,
+   "dur": null
   },
   {
    "name": "call_end",
-   "at": 23.0
+   "at": 23.0,
+   "dur": null
   },
   {
    "name": "scroll",
-   "at": 25.3
+   "at": 25.3,
+   "dur": null
   },
   {
    "name": "scroll",
-   "at": 26.6
+   "at": 26.6,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 31.25,
+   "dur": 1.1
+  },
+  {
+   "name": "pop",
+   "at": 31.2,
+   "dur": null
   },
   {
    "name": "tap",
-   "at": 33.7
+   "at": 33.7,
+   "dur": null
   },
   {
    "name": "tap",
-   "at": 34.8
+   "at": 34.8,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 35.5,
+   "dur": 1.75
   },
   {
    "name": "send",
-   "at": 37.3
+   "at": 37.3,
+   "dur": null
   },
   {
    "name": "vibrate",
-   "at": 39.3
+   "at": 39.3,
+   "dur": null
   },
   {
    "name": "receive",
-   "at": 39.3
+   "at": 39.3,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 39.65,
+   "dur": 1.8
   },
   {
    "name": "send",
-   "at": 41.5
+   "at": 41.5,
+   "dur": null
   },
   {
    "name": "vibrate",
-   "at": 43.3
+   "at": 43.3,
+   "dur": null
   },
   {
    "name": "receive",
-   "at": 43.3
+   "at": 43.3,
+   "dur": null
   },
   {
    "name": "paper",
-   "at": 47.6
+   "at": 47.6,
+   "dur": null
   },
   {
    "name": "paper",
-   "at": 49.2
+   "at": 49.2,
+   "dur": null
   },
   {
    "name": "keyboard",
-   "at": 50.3
+   "at": 50.3,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 54.9,
+   "dur": 2.2
   },
   {
    "name": "phone_down",
-   "at": 57.6
+   "at": 57.6,
+   "dur": null
+  },
+  {
+   "name": "pop",
+   "at": 60.5,
+   "dur": null
   }
- ]
+ ],
+ "sfxInfo": [
+  {
+   "name": "whoosh",
+   "at": 13.8,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 24.5,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 32.599999999999994,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 46.4,
+   "dur": null
+  },
+  {
+   "name": "whoosh",
+   "at": 54.4,
+   "dur": null
+  },
+  {
+   "name": "pop",
+   "at": 1.0,
+   "dur": null
+  },
+  {
+   "name": "pop",
+   "at": 4.6,
+   "dur": null
+  },
+  {
+   "name": "pop",
+   "at": 9.9,
+   "dur": null
+  },
+  {
+   "name": "call_ring",
+   "at": 15.0,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 19.8,
+   "dur": 2.3
+  },
+  {
+   "name": "pop",
+   "at": 22.4,
+   "dur": null
+  },
+  {
+   "name": "scroll",
+   "at": 25.3,
+   "dur": null
+  },
+  {
+   "name": "scroll",
+   "at": 26.6,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 31.25,
+   "dur": 1.1
+  },
+  {
+   "name": "tap",
+   "at": 33.7,
+   "dur": null
+  },
+  {
+   "name": "tap",
+   "at": 34.8,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 35.5,
+   "dur": 1.75
+  },
+  {
+   "name": "send",
+   "at": 37.3,
+   "dur": null
+  },
+  {
+   "name": "receive",
+   "at": 39.3,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 39.65,
+   "dur": 1.8
+  },
+  {
+   "name": "send",
+   "at": 41.5,
+   "dur": null
+  },
+  {
+   "name": "receive",
+   "at": 43.3,
+   "dur": null
+  },
+  {
+   "name": "tick",
+   "at": 47.8,
+   "dur": null
+  },
+  {
+   "name": "tick",
+   "at": 49.1,
+   "dur": null
+  },
+  {
+   "name": "tick",
+   "at": 50.4,
+   "dur": null
+  },
+  {
+   "name": "tick",
+   "at": 51.7,
+   "dur": null
+  },
+  {
+   "name": "typing",
+   "at": 54.9,
+   "dur": 2.2
+  },
+  {
+   "name": "pop",
+   "at": 60.5,
+   "dur": null
+  }
+ ],
+ "voFile": "public/assets/audio/vo_tural_v4.mp3"
 }

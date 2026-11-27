@@ -3,7 +3,8 @@ import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import { Camera, Grade, Vignette } from "../components/Camera";
 import { Murad } from "../components/Murad";
 import { ReelsFeed } from "../components/instagram/Reels";
-import { PhoneShot, screenToWorld } from "../components/PhoneShot";
+import { PhoneShot } from "../components/PhoneShot";
+import { Caret, typed } from "../components/Overlay";
 import { FLOOR_Y, Room, ROOM_W, SofaBack, SofaFront } from "../components/Sets";
 import { REEL_TEXT } from "../content";
 import { BRAND, FONT, kf, prog } from "../theme";
@@ -55,8 +56,7 @@ export const Scene03_InstagramReel: React.FC = () => {
   }
 
   // A (0–135) and C (189–243): the phone
-  const user = screenToWorld(70, 690);
-  const zoom = f < 135 ? kf(f, [[0, 1.0], [82, 1.0], [135, 1.12]]) : kf(f, [[189, 1.08], [243, 1.16]]);
+  const zoom = f < 135 ? kf(f, [[0, 1.0], [82, 1.0], [135, 1.12]]) : kf(f, [[189, 1.0], [196, 1.0], [206, 1.12], [243, 1.18]]);
   const fy = f < 135 ? kf(f, [[0, 960], [82, 960], [135, 1000]]) : 990;
   const textIn = prog(f, 196, 210);
   return (
@@ -65,19 +65,6 @@ export const Scene03_InstagramReel: React.FC = () => {
         <PhoneShot frame={f} glare={kf(f, [[0, 0.15], [243, 0.6]])} tilt={-2}>
           <ReelsFeed scroll={reelScroll(f)} frame={f} highlight={f > 189 ? prog(f, 196, 210) : prog(f, 100, 118)} />
         </PhoneShot>
-        {/* subtle highlight ring around the username when Murad notices it */}
-        <div
-          style={{
-            position: "absolute",
-            left: user.x - 30,
-            top: user.y - 40,
-            width: 330,
-            height: 80,
-            borderRadius: 40,
-            border: `4px solid ${BRAND.red}`,
-            opacity: f < 135 ? prog(f, 100, 112) * (1 - prog(f, 126, 134)) : 0,
-          }}
-        />
       </Camera>
       {/* required on-screen text (over the top of the phone, safe area) */}
       <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -98,8 +85,8 @@ export const Scene03_InstagramReel: React.FC = () => {
             boxShadow: "0 18px 40px rgba(0,0,0,0.4)",
           }}
         >
-          <div style={{ fontWeight: 800, fontSize: 46 }}>{REEL_TEXT.title}</div>
-          <div style={{ fontWeight: 500, fontSize: 32, marginTop: 6, lineHeight: 1.25 }}>{REEL_TEXT.subtitle}</div>
+          <div style={{ fontWeight: 800, fontSize: 46 }}>{typed(REEL_TEXT.title, f, 196, 30)}{typed(REEL_TEXT.title, f, 196, 30).length < REEL_TEXT.title.length && <Caret frame={f} />}</div>
+          <div style={{ fontWeight: 500, fontSize: 32, marginTop: 6, lineHeight: 1.25, minHeight: 80 }}>{typed(REEL_TEXT.subtitle, f, 210, 42)}{typed(REEL_TEXT.title, f, 196, 30).length >= REEL_TEXT.title.length && <Caret frame={f} />}</div>
         </div>
       </AbsoluteFill>
       <Vignette strength={0.45} />

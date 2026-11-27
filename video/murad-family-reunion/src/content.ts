@@ -13,7 +13,7 @@ export const ELXAN = {
    *   1. save it as public/assets/instagram/elxan_profile.jpg
    *   2. set avatar to "assets/instagram/elxan_profile.jpg"
    */
-  avatar: null as string | null,
+  avatar: "assets/instagram/elxan_profile.jpg" as string | null,
   initials: "EN",
   /** Profile numbers copied from the user-supplied screenshot (set to null to hide). */
   stats: { posts: "38", followers: "1.916", following: "1.789" } as null | { posts: string; followers: string; following: string },
@@ -56,7 +56,6 @@ export const DM_MESSAGES: { from: "murad" | "elxan"; text: string }[] = [
   },
 ];
 
-export const REENACTMENT_LABEL = "Ssenari canlandırması · yazışma uydurmadır";
 
 export const CHECKLIST = {
   title: "Mənim qeydlərim",
@@ -72,8 +71,6 @@ export const CHECKLIST = {
 export const ENDING = {
   quote: "Bəzən insanın həyatını dəyişən şey, qarşısına çıxan düzgün məlumat olur.",
   slogan: "Polşada, öz dilimizdə.",
-  disclaimer:
-    "Ssenari canlandırması. Murad uydurma personajdır. Rəsmi tələbləri həmişə rəsmi mənbələrdə yoxlayın.",
 };
 
 /** Set to true if this video is a paid collaboration — shows a "Reklam / Əməkdaşlıq" label. */

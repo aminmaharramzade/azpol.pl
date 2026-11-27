@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Camera, Grade, Vignette } from "../components/Camera";
 import { Murad } from "../components/Murad";
-import { Logo } from "../components/Overlay";
+import { Caret, Logo, typed } from "../components/Overlay";
 import { SCREEN_H, SCREEN_W } from "../components/Phone";
 import { PhoneShot } from "../components/PhoneShot";
 import { FamilyPhoto, FLOOR_Y, Room, ROOM_W, SofaBack, SofaFront } from "../components/Sets";
@@ -12,8 +12,8 @@ import { BRAND, FONT, kf, prog } from "../theme";
 /** 54.6–64.6 s: hope (no promised result) → AZPOL.PL brand ending. */
 export const Scene06_Ending: React.FC = () => {
   const f = useCurrentFrame();
-  const quoteIn = prog(f, 8, 24) * (1 - prog(f, 132, 144));
-  const brandIn = prog(f, 132, 150);
+  const quoteIn = prog(f, 4, 12) * (1 - prog(f, 166, 176));
+  const brandIn = prog(f, 166, 180);
 
   const quote = (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -24,7 +24,7 @@ export const Scene06_Ending: React.FC = () => {
           left: 70,
           right: 150,
           opacity: quoteIn,
-          transform: `translateY(${(1 - prog(f, 8, 24)) * 24}px)`,
+          transform: `scale(${1.08 - 0.08 * prog(f, 4, 16)})`,
           fontFamily: FONT,
           fontWeight: 700,
           fontSize: 50,
@@ -37,7 +37,20 @@ export const Scene06_Ending: React.FC = () => {
           padding: "22px 28px",
         }}
       >
-        Bəzən insanın həyatını dəyişən şey, qarşısına çıxan <span style={{ color: "#FF4A58" }}>düzgün məlumat</span> olur.
+        {(() => {
+          const q = typed(ENDING.quote, f, 8, 30);
+          const key = "düzgün məlumat";
+          const i = ENDING.quote.indexOf(key);
+          const a = q.slice(0, i), b = q.slice(i, i + key.length), c = q.slice(i + key.length);
+          return (
+            <>
+              {a}
+              <span style={{ color: "#FF4A58" }}>{b}</span>
+              {c}
+              {q.length < ENDING.quote.length && <Caret frame={f} color="#fff" />}
+            </>
+          );
+        })()}
       </div>
     </AbsoluteFill>
   );
@@ -103,15 +116,14 @@ export const Scene06_Ending: React.FC = () => {
   }
 
   const logoReveal = prog(f, 176, 200);
-  const sloganIn = prog(f, 222, 236);
-  const discIn = prog(f, 240, 256);
+  const sloganIn = prog(f, 234, 248);
   return (
     <AbsoluteFill>
       {shot}
       {quote}
       {/* brand card */}
       <AbsoluteFill style={{ opacity: brandIn, background: `radial-gradient(ellipse 80% 60% at 50% 42%, #1A3D68 0%, ${BRAND.navy} 70%)` }}>
-        <div style={{ position: "absolute", left: 0, top: 0, height: 14, width: `${prog(f, 132, 160) * 100}%`, background: BRAND.red }} />
+        <div style={{ position: "absolute", left: 0, top: 0, height: 14, width: `${prog(f, 166, 194) * 100}%`, background: BRAND.red }} />
         <div style={{ position: "absolute", top: 640, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${0.94 + 0.06 * logoReveal})` }}>
           <Logo size={170} reveal={logoReveal} />
         </div>
@@ -120,9 +132,6 @@ export const Scene06_Ending: React.FC = () => {
         </div>
         <div style={{ position: "absolute", top: 1060, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 32, color: "rgba(255,255,255,0.75)", opacity: sloganIn }}>
           azpol.pl
-        </div>
-        <div style={{ position: "absolute", top: 1420, left: 90, right: 150, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 26, lineHeight: 1.35, color: "rgba(255,255,255,0.7)", opacity: discIn }}>
-          {ENDING.disclaimer}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

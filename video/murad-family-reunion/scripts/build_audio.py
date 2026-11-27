@@ -17,7 +17,7 @@ rng = np.random.default_rng(7)
 TL = json.loads((ROOT / "src/timeline.json").read_text())
 N = int(TL["totalSeconds"] * SR)
 AUDIO = ROOT / "public/assets/audio"
-VO_SRC = AUDIO / "vo_elevenlabs_take_a.mp3"
+VO_SRC = ROOT / TL["voFile"]
 
 
 def load_mono(path):
@@ -70,7 +70,30 @@ def tone(freq, dur, a=0.005, r=0.3, harm=(1,), shape=None):
 
 
 # ------------------------------------------------------------------ SFX
-def sfx(name):
+def sfx(name, dur=None):
+    if name == "whoosh":  # transition whoosh (filtered noise sweep)
+        n = int(0.55 * SR); t = np.arange(n) / SR
+        y = rng.standard_normal(n)
+        y = lp_fast(hp_fast(y, 300), 5000)
+        e = np.sin(np.linspace(0, np.pi, n)) ** 2 * np.linspace(0.4, 1, n)
+        return y * e * 0.11
+    if name == "typing":  # keyboard bursts with natural rhythm for `dur` seconds
+        d = dur or 1.5
+        out = np.zeros(int((d + 0.1) * SR)); t0 = 0.0
+        while t0 < d:
+            n = int(0.025 * SR)
+            click = hp_fast(rng.standard_normal(n), 1800) * env(n, 0.0003, 0.005)
+            body = np.sin(2 * np.pi * rng.uniform(170, 260) * np.arange(n) / SR) * env(n, 0.0005, 0.01) * 0.4
+            i = int(t0 * SR); out[i:i + n] += (click + body)[: len(out) - i] * rng.uniform(0.06, 0.1)
+            t0 += rng.uniform(0.055, 0.12) + (0.18 if rng.random() < 0.08 else 0)
+        return out
+    if name == "pop":  # soft UI pop for text appearing
+        n = int(0.18 * SR); t = np.arange(n) / SR
+        f = 900 - 500 * (t / t[-1])
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.001, 0.05)
+        return y * 0.18
+    if name == "tick":  # checkbox tick
+        return tone(1567.98, 0.25, 0.001, 0.06, harm=(1, 2)) * 0.18 + tone(2093, 0.25, 0.001, 0.04) * 0.08
     if name == "keys":  # metallic clinks
         out = np.zeros(int(0.6 * SR))
         for off, f in [(0, 3150), (0.07, 4230), (0.13, 3720), (0.21, 5100)]:
@@ -249,17 +272,19 @@ def main():
     room = lp_fast(rng.standard_normal(N), 350) * 0.012
     tt = np.arange(N) / SR
     room *= np.clip(np.minimum(tt / 1.5, (TL["scenes"][-1]["end"] - tt) / 2), 0, 1)
-    L += room; R += room
 
-    for cue in TL["sfx"]:
-        s = sfx(cue["name"]); i = int(cue["at"] * SR); e = min(N, i + len(s))
-        L[i:e] += s[:e - i]; R[i:e] += s[:e - i]
+    def bed_with(cues, music_gain=1.0):
+        Lb = L * music_gain + room; Rb = R * music_gain + room
+        for cue in cues:
+            sx = sfx(cue["name"], cue.get("dur")); i = int(cue["at"] * SR); e = min(N, i + len(sx))
+            Lb[i:e] += sx[:e - i]; Rb[i:e] += sx[:e - i]
+        bed = np.stack([Lb, Rb], 1)
+        return bed * (0.5 / (np.max(np.abs(bed)) + 1e-9))
 
-    bed = np.stack([L, R], 1)
-    bed *= 0.5 / (np.max(np.abs(bed)) + 1e-9)
-    write_wav(AUDIO / "bed.wav", bed)
+    write_wav(AUDIO / "bed.wav", bed_with(TL["sfx"]))
+    write_wav(AUDIO / "bed_info.wav", bed_with(TL["sfxInfo"]))
     write_wav(AUDIO / "vo_placed.wav", np.stack([vo, vo], 1))
-    print("wrote bed.wav and vo_placed.wav", TL["totalSeconds"], "s")
+    print("wrote bed.wav, bed_info.wav and vo_placed.wav", TL["totalSeconds"], "s")
 
 
 if __name__ == "__main__":

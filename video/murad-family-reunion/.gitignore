@@ -5,3 +5,4 @@ out/*.wav
 public/assets/audio/bed.wav
 public/assets/audio/vo_placed.wav
 out/_final_raw.mp4
+out/_info_raw.mp4
