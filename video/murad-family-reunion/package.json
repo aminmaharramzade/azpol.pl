@@ -5,9 +5,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "audio": "python3 scripts/build_audio.py",
-    "preview": "remotion render src/index.ts MuradPreview out/AZPOL_Murad_Preview.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --timeout=120000 --concurrency=3 --browser-executable=/opt/pw-browsers/chromium",
-    "render:raw": "remotion render src/index.ts MuradFinal out/_final_raw.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18 --timeout=120000 --concurrency=3 --browser-executable=/opt/pw-browsers/chromium",
-    "still": "remotion still src/index.ts MuradFinal --timeout=120000 --concurrency=3 --browser-executable=/opt/pw-browsers/chromium",
+    "preview": "remotion render src/index.ts MuradPreview out/AZPOL_Murad_Preview.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --timeout=120000 --concurrency=1 --browser-executable=/opt/pw-browsers/chromium",
+    "render:raw": "remotion render src/index.ts MuradFinal out/_final_raw.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18 --timeout=120000 --concurrency=1 --browser-executable=/opt/pw-browsers/chromium",
+    "still": "remotion still src/index.ts MuradFinal --timeout=120000 --concurrency=1 --browser-executable=/opt/pw-browsers/chromium",
     "timeline": "python3 scripts/build_timeline.py",
     "render": "npm run render:raw && ffmpeg -y -i out/_final_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/AZPOL_Murad_Family_Reunion_Final.mp4",
     "sheet": "remotion still src/index.ts CharacterSheet AZPOL_Murad_Assets/characters/Murad_character_sheet.png --browser-executable=/opt/pw-browsers/chromium"

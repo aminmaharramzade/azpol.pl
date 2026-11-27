@@ -61,10 +61,10 @@ export const DirectThread: React.FC<{ frame: number; schedule: DMSchedule }> = (
       bubbles.push(<Bubble key={i} from={m.from} text={m.text} appear={appear} showAvatar={m.from === "elxan" && !nextIsElxan} />);
     } else if (frame >= s.typeStart) {
       if (m.from === "murad") {
-        // bursty typing: characters revealed with small pauses
-        const p = (frame - s.typeStart) / Math.max(1, s.at - s.typeStart - 4);
-        const eased = Math.min(1, p + 0.04 * Math.sin(p * 18));
-        typingText = m.text.slice(0, Math.max(0, Math.floor(eased * m.text.length)));
+        // word-by-word typing
+        const words = m.text.split(" ");
+        const p = Math.min(1, (frame - s.typeStart) / Math.max(1, s.at - s.typeStart - 4));
+        typingText = words.slice(0, Math.ceil(p * words.length)).join(" ");
       } else elxanTyping = true;
     }
   });

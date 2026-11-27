@@ -37,7 +37,7 @@
   {
    "file": "public/assets/audio/vo_tural_v4.mp3",
    "srcStart": 0.0,
-   "srcEnd": 55.98,
+   "srcEnd": 55.9,
    "at": 0.3
   },
   {
@@ -725,7 +725,7 @@
   },
   {
    "start": 53.22,
-   "end": 55.38,
+   "end": 55.59,
    "words": [
     {
      "t": "sadəcə",
@@ -751,17 +751,6 @@
      "t": "məlumat",
      "hl": true,
      "s": 54.9
-    }
-   ]
-  },
-  {
-   "start": 55.42,
-   "end": 56.44,
-   "words": [
-    {
-     "t": "olur.",
-     "hl": false,
-     "s": 55.42
     }
    ]
   },

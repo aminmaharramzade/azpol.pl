@@ -23,8 +23,10 @@ VO_FILES = {
 VO_START = 0.3
 VO_SEGMENTS = [
     # file, src_start, src_end, place_at
-    ("main", 0.00, 55.98, VO_START),
-    ("outro", 0.00, 2.88, VO_START + 55.98 + 0.17),
+    # main take is cut at 55.90 s (silence) — after that it starts "AZPOL.PL", which would
+    # double the "A" with the re-recorded outro
+    ("main", 0.00, 55.90, VO_START),
+    ("outro", 0.00, 2.88, VO_START + 55.90 + 0.25),
 ]
 # Scene cuts sit on sentence boundaries of the main take (source seconds)
 CUTS = [12.32, 22.88, 30.74, 42.82, 50.39]

@@ -61,7 +61,7 @@ const TopBar: React.FC<{ theme: Theme; step: number; t: number }> = ({ theme, st
     <div style={{ position: "absolute", top: 262, left: 70, fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 30, letterSpacing: 1, color: theme.ink, opacity: 0.85 }}>
       AZPOL<span style={{ color: BRAND.red }}>.PL</span>
     </div>
-    <div style={{ position: "absolute", top: 254, right: 150, display: "flex", gap: 10 }}>
+    <div style={{ position: "absolute", top: 254, right: 70, display: "flex", gap: 10 }}>
       {STEP_LABELS.map((l, i) => {
         const done = i + 1 < step || (i + 1 === step && t > timeline.scenes[5].start);
         const active = i + 1 === step;
@@ -94,7 +94,7 @@ const TopBar: React.FC<{ theme: Theme; step: number; t: number }> = ({ theme, st
 const BottomPill: React.FC<{ theme: Theme; frame: number }> = ({ theme, frame }) => (
   <div style={{ position: "absolute", top: 1490, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 24px", borderRadius: 40, background: theme === DARK ? "rgba(255,255,255,0.08)" : "rgba(16,44,80,0.06)", fontFamily: FONT, fontWeight: 600, fontSize: 26, color: theme.ink }}>
-      <div style={{ width: 12, height: 12, borderRadius: 6, background: BRAND.red, opacity: 0.6 + 0.4 * Math.sin(frame / 8) }} />
+      <div style={{ width: 12, height: 12, borderRadius: 6, background: BRAND.red }} />
       azpol.pl · Polşada, öz dilimizdə
     </div>
   </div>
@@ -106,7 +106,7 @@ const Kinetic: React.FC<{ theme: Theme; t: number; frame: number }> = ({ theme, 
   if (!cue) return null;
   const out = interpolate(t, [cue.end, cue.end + 0.2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", top: 340, left: 70, right: 150, minHeight: 230, fontFamily: EMOJI_FONT, fontWeight: 700, fontSize: 64, lineHeight: 1.32, color: theme.ink, opacity: out }}>
+    <div style={{ position: "absolute", top: 340, left: 70, right: 70, minHeight: 230, textAlign: "center", fontFamily: EMOJI_FONT, fontWeight: 700, fontSize: 64, lineHeight: 1.32, color: theme.ink, opacity: out }}>
       {cue.words.map((w, i) => {
         const shown = t >= w.s;
         const age = (t - w.s) * 30;
@@ -136,7 +136,7 @@ const Card: React.FC<{ theme: Theme; local: number; children: React.ReactNode; w
       style={{
         position: "absolute",
         top,
-        left: (1080 - w) / 2 - 40,
+        left: (1080 - w) / 2,
         width: w,
         height: h,
         borderRadius: 34,
@@ -263,30 +263,25 @@ const Section2: React.FC<{ local: number; theme: Theme }> = ({ local, theme }) =
   );
 };
 
-/** Phone placed in the card area (no hands — character-free). Always fully visible. */
+/** Phone placed in the card area, centred. `zoom` > 1 zooms into the input bar (typing). */
 const PHONE_SCALE_INFO = 0.98;
-const PhoneCard: React.FC<{ local: number; children: React.ReactNode }> = ({ local, children }) => {
+const PHONE_W_INFO = 414 * PHONE_SCALE_INFO;
+const PhoneCard: React.FC<{ local: number; zoom?: number; children: React.ReactNode }> = ({ local, zoom = 1, children }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: local, fps, config: { damping: 15, stiffness: 110 } });
   return (
-    <div style={{ position: "absolute", top: 598, left: (940 - 414 * PHONE_SCALE_INFO) / 2, transform: `translateY(${(1 - s) * 120}px) rotate(${(1 - s) * 4}deg)`, opacity: Math.min(1, s * 1.4) }}>
-      <Phone scale={PHONE_SCALE_INFO}>{children}</Phone>
-    </div>
-  );
-};
-
-/** "Zoom" on typing without cropping the phone: a magnified copy of the input text. */
-const TypingLens: React.FC<{ local: number }> = ({ local }) => {
-  const m = [0, 2].map((i) => ({ s: DM_SCHEDULE[i].typeStart, e: DM_SCHEDULE[i].at, text: DM_MESSAGES[i].text }));
-  const cur = m.find((x) => local >= x.s - 4 && local <= x.e + 6);
-  if (!cur) return null;
-  const k = Math.min(prog(local, cur.s - 4, cur.s + 4), 1 - prog(local, cur.e, cur.e + 6));
-  const p = (local - cur.s) / Math.max(1, cur.e - cur.s - 4);
-  const shown = cur.text.slice(0, Math.max(0, Math.floor(Math.min(1, p) * cur.text.length)));
-  return (
-    <div style={{ position: "absolute", left: 80, right: 170, top: 1180, transform: `scale(${0.85 + 0.15 * k})`, opacity: k, transformOrigin: "50% 100%" }}>
-      <div style={{ background: "#1C2026", border: "2px solid rgba(255,255,255,0.14)", borderRadius: 30, padding: "22px 28px", color: "#fff", fontFamily: FONT, fontSize: 30, fontWeight: 500, lineHeight: 1.35, boxShadow: "0 24px 60px rgba(0,0,0,0.5)", maxHeight: 200, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-        <span>{shown.slice(-120)}<Caret frame={local} color="#8FA2FF" /></span>
+    <div style={{ position: "absolute", top: 585, left: 0, width: 1080, height: 885, overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 13,
+          left: (1080 - PHONE_W_INFO) / 2,
+          transform: `translateY(${(1 - s) * 120}px) scale(${zoom})`,
+          transformOrigin: "50% 92%",
+          opacity: Math.min(1, s * 1.4),
+        }}
+      >
+        <Phone scale={PHONE_SCALE_INFO}>{children}</Phone>
       </div>
     </div>
   );
@@ -299,7 +294,7 @@ const Section3: React.FC<{ local: number; theme: Theme; frame: number }> = ({ lo
       <PhoneCard local={local}>
         <ReelsFeed scroll={reelScroll(local)} frame={local} />
       </PhoneCard>
-      <div style={{ position: "absolute", top: 1400, left: 70, right: 150, display: "flex", justifyContent: "center", opacity: chipIn, transform: `scale(${0.9 + 0.1 * chipIn})` }}>
+      <div style={{ position: "absolute", top: 1400, left: 60, right: 60, display: "flex", justifyContent: "center", opacity: chipIn, transform: `scale(${0.9 + 0.1 * chipIn})` }}>
         <div style={{ background: BRAND.navy, color: "#fff", borderRadius: 18, padding: "14px 24px", fontFamily: FONT, fontWeight: 700, fontSize: 32, borderLeft: `8px solid ${BRAND.red}`, boxShadow: "0 16px 40px rgba(16,44,80,0.3)" }}>
           {typed(REEL_TEXT.title + " — " + REEL_TEXT.subtitle, local, 196, 34)}
         </div>
@@ -312,8 +307,7 @@ const Section4: React.FC<{ local: number }> = ({ local }) => {
   const profileX = (1 - prog(local, 27, 39)) * SCREEN_W;
   const dmX = (1 - prog(local, 66, 76)) * SCREEN_W;
   return (
-    <>
-    <PhoneCard local={local}>
+    <PhoneCard local={local} zoom={1 + 0.85 * Math.max(...[0, 2].map((i) => (local >= DM_SCHEDULE[i].typeStart - 10 && local <= DM_SCHEDULE[i].at + 12 ? kf(local, [[DM_SCHEDULE[i].typeStart - 10, 0], [DM_SCHEDULE[i].typeStart, 1], [DM_SCHEDULE[i].at, 1], [DM_SCHEDULE[i].at + 12, 0]]) : 0)))}>
       {local < 40 && <ReelsFeed scroll={2} frame={local + 243} />}
       {local >= 27 && local < 78 && (
         <div style={{ position: "absolute", inset: 0, transform: `translateX(${profileX}px)` }}>
@@ -326,8 +320,6 @@ const Section4: React.FC<{ local: number }> = ({ local }) => {
         </div>
       )}
     </PhoneCard>
-    <TypingLens local={local} />
-    </>
   );
 };
 
@@ -435,13 +427,13 @@ export const InfoVideo: React.FC = () => {
     <AbsoluteFill style={{ background: theme.bg }}>
       <AbsoluteFill style={{ transform: idx > 0 ? `translateX(${Math.sin(local * 2.3) * 14 * shake}px) scale(${1 + 0.04 * shake})` : undefined }}>
         <Background theme={theme} />
-        <TopBar theme={theme} step={SECTIONS[idx].step} t={t} />
         <Sequence from={Math.round(sec.start * fps)} durationInFrames={Math.round((sec.end - sec.start) * fps) + 1} layout="none">
           {content}
         </Sequence>
         {idx < 5 || local < 160 ? <Kinetic theme={theme} t={t} frame={frame} /> : null}
-        {(idx < 5 || local < 160) && <BottomPill theme={theme} frame={frame} />}
       </AbsoluteFill>
+      {(idx < 5 || local < 160) && <TopBar theme={theme} step={SECTIONS[idx].step} t={t} />}
+      {(idx < 5 || local < 160) && <BottomPill theme={theme} frame={frame} />}
       {timeline.scenes.slice(1).map((s) => (
         <Sequence key={s.id} from={Math.round(s.start * fps) - 6} durationInFrames={13}>
           <Glitch />
