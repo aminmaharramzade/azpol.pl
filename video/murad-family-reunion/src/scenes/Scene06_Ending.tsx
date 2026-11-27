@@ -12,8 +12,8 @@ import { BRAND, FONT, kf, prog } from "../theme";
 /** 54.6–64.6 s: hope (no promised result) → AZPOL.PL brand ending. */
 export const Scene06_Ending: React.FC = () => {
   const f = useCurrentFrame();
-  const quoteIn = prog(f, 4, 12) * (1 - prog(f, 166, 176));
-  const brandIn = prog(f, 166, 180);
+  const quoteIn = prog(f, 4, 12) * (1 - prog(f, 160, 170));
+  const brandIn = prog(f, 160, 172);
 
   const quote = (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -115,15 +115,15 @@ export const Scene06_Ending: React.FC = () => {
     );
   }
 
-  const logoReveal = prog(f, 176, 200);
-  const sloganIn = prog(f, 234, 248);
+  const logoReveal = prog(f, 170, 190);
+  const sloganIn = prog(f, 200, 214);
   return (
     <AbsoluteFill>
       {shot}
       {quote}
       {/* brand card */}
       <AbsoluteFill style={{ opacity: brandIn, background: `radial-gradient(ellipse 80% 60% at 50% 42%, #1A3D68 0%, ${BRAND.navy} 70%)` }}>
-        <div style={{ position: "absolute", left: 0, top: 0, height: 14, width: `${prog(f, 166, 194) * 100}%`, background: BRAND.red }} />
+        <div style={{ position: "absolute", left: 0, top: 0, height: 14, width: `${prog(f, 160, 188) * 100}%`, background: BRAND.red }} />
         <div style={{ position: "absolute", top: 640, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${0.94 + 0.06 * logoReveal})` }}>
           <Logo size={170} reveal={logoReveal} />
         </div>

@@ -21,10 +21,11 @@ export const screenToWorld = (x: number, y: number) => ({
  * The phone held by Murad in his living room (blurred background, warm light),
  * with his hands (same rig colours) holding it — the realistic UI sits inside.
  */
-export const PhoneShot: React.FC<{ frame: number; glare?: number; tilt?: number; children: React.ReactNode }> = ({
+export const PhoneShot: React.FC<{ frame: number; glare?: number; tilt?: number; noBg?: boolean; children: React.ReactNode }> = ({
   frame,
   glare = 0.3,
   tilt = 0,
+  noBg = false,
   children,
 }) => {
   const skin = SKIN.murad;
@@ -32,10 +33,7 @@ export const PhoneShot: React.FC<{ frame: number; glare?: number; tilt?: number;
   return (
     <AbsoluteFill>
       {/* blurred room behind */}
-      <div style={{ position: "absolute", left: -900, top: -200, width: 2200, height: 1920, transform: "scale(1.2)", filter: "blur(18px) brightness(0.6)" }}>
-        <Room frame={frame} />
-      </div>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 50% at 50% 45%, rgba(120,160,255,0.18), rgba(0,0,0,0.35) 80%)" }} />
+      {!noBg && <PhoneShotBg frame={frame} />}
       <div style={{ position: "absolute", left: PHONE_LEFT, top: PHONE_TOP + bob, transform: `rotate(${tilt}deg)`, transformOrigin: "50% 80%" }}>
         {/* hand behind phone (palm + fingers on the left edge) */}
         <svg width={PHONE_W + 200} height={PHONE_H + 400} style={{ position: "absolute", left: -100, top: 0, overflow: "visible" }}>
@@ -76,3 +74,13 @@ export const Tap: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) 
       }}
     />
   );
+
+/** The blurred living-room background used behind the hand-held phone. */
+export const PhoneShotBg: React.FC<{ frame: number }> = ({ frame }) => (
+  <AbsoluteFill style={{ overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: -900, top: -200, width: 2200, height: 1920, transform: "scale(1.2)", filter: "blur(18px) brightness(0.6)" }}>
+      <Room frame={frame} />
+    </div>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 50% at 50% 45%, rgba(120,160,255,0.18), rgba(0,0,0,0.35) 80%)" }} />
+  </AbsoluteFill>
+);

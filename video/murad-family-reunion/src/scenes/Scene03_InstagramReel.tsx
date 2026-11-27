@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import { Camera, Grade, Vignette } from "../components/Camera";
 import { Murad } from "../components/Murad";
 import { ReelsFeed } from "../components/instagram/Reels";
-import { PhoneShot } from "../components/PhoneShot";
+import { PhoneShot, PhoneShotBg } from "../components/PhoneShot";
 import { Caret, typed } from "../components/Overlay";
 import { FLOOR_Y, Room, ROOM_W, SofaBack, SofaFront } from "../components/Sets";
 import { REEL_TEXT } from "../content";
@@ -56,13 +56,14 @@ export const Scene03_InstagramReel: React.FC = () => {
   }
 
   // A (0–135) and C (189–243): the phone
-  const zoom = f < 135 ? kf(f, [[0, 1.0], [82, 1.0], [135, 1.12]]) : kf(f, [[189, 1.0], [196, 1.0], [206, 1.12], [243, 1.18]]);
-  const fy = f < 135 ? kf(f, [[0, 960], [82, 960], [135, 1000]]) : 990;
+  const zoom = 0.8; // whole phone visible, leaves room for the text card above
+  const fy = 835;
   const textIn = prog(f, 196, 210);
   return (
     <AbsoluteFill>
+      <PhoneShotBg frame={f} />
       <Camera focusX={540} focusY={fy} zoom={zoom}>
-        <PhoneShot frame={f} glare={kf(f, [[0, 0.15], [243, 0.6]])} tilt={-2}>
+        <PhoneShot noBg frame={f} glare={kf(f, [[0, 0.15], [243, 0.6]])} tilt={-2}>
           <ReelsFeed scroll={reelScroll(f)} frame={f} highlight={f > 189 ? prog(f, 196, 210) : prog(f, 100, 118)} />
         </PhoneShot>
       </Camera>

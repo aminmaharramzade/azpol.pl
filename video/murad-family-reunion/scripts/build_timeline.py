@@ -13,71 +13,69 @@ FPS = 30
 # ---------------------------------------------------------------- CONFIG
 # Voice-over segments: (start, end) in the ORIGINAL ElevenLabs file, and where they
 # are placed on the video timeline (seconds).
-# Voice-over: ElevenLabs "Tural Tahirli – Azerbaijani Narrator", model eleven_v4
-VO_FILE = "public/assets/audio/vo_tural_v4.mp3"
-VO_WORDS = "data/vo_words_tural.json"
+# Voice-over: ElevenLabs "Tural Tahirli – Azerbaijani Narrator", model eleven_v4.
+# The narration runs continuously (no pauses between scenes). The closing line was
+# re-recorded as "Azpol — Polşada, öz dilimizdə." (outro file).
+VO_FILES = {
+    "main": ("public/assets/audio/vo_tural_v4.mp3", "data/vo_words_tural.json"),
+    "outro": ("public/assets/audio/vo_tural_v4_outro.mp3", "data/vo_words_tural_outro.json"),
+}
+VO_START = 0.3
 VO_SEGMENTS = [
-    # src_start, src_end, place_at
-    (0.00, 12.34, 0.60),    # S1  "Bu, Muraddır ... yaşamaq idi."
-    (12.34, 22.90, 14.00),  # S2  "Hər axşam ... gətirə bilərəm?"
-    (22.90, 30.76, 24.70),  # S3  "Bir gün Instagram-da ... başladı."
-    (30.76, 36.86, 33.20),  # S4a "O, Elxan Niftəliyevin profilinə ..."
-    (36.86, 42.84, 39.90),  # S4b "Elxanla əlaqə saxlayaraq ..."
-    (42.84, 50.41, 46.70),  # S5  "Murad öz vəziyyətinə ..."
-    (50.41, 55.98, 54.60),  # S6a "Bəzən insanın həyatını ..."
-    (55.98, 59.90, 60.50),  # S6b "AZPOL.PL — Polşada, öz dilimizdə."
+    # file, src_start, src_end, place_at
+    ("main", 0.00, 55.98, VO_START),
+    ("outro", 0.00, 2.88, VO_START + 55.98 + 0.17),
 ]
-
-SCENES = [  # id, start, end (seconds)
-    ("Scene01_Introduction", 0.0, 14.0),
-    ("Scene02_Family", 14.0, 24.7),
-    ("Scene03_InstagramReel", 24.7, 32.8),
-    ("Scene04_InstagramDM", 32.8, 46.6),
-    ("Scene05_Documents", 46.6, 54.6),
-    ("Scene06_Ending", 54.6, 65.0),
-]
-TOTAL = 65.0
+# Scene cuts sit on sentence boundaries of the main take (source seconds)
+CUTS = [12.32, 22.88, 30.74, 42.82, 50.39]
+SCENE_IDS = ["Scene01_Introduction", "Scene02_Family", "Scene03_InstagramReel",
+             "Scene04_InstagramDM", "Scene05_Documents", "Scene06_Ending"]
+TOTAL = round(VO_SEGMENTS[-1][3] + 2.88 + 1.5, 2)
+_b = [0.0] + [round(VO_START + c, 2) for c in CUTS] + [TOTAL]
+SCENES = [(SCENE_IDS[i], _b[i], _b[i + 1]) for i in range(6)]
 
 # Words to highlight in AZPOL red (lower-case, punctuation ignored)
-HIGHLIGHT = {"polşaya", "ailəsindən", "ailəmi", "ailə", "birləşməsi", "düzgün",
-             "məlumat", "azpol.pl", "sənədləri", "instagram-da"}
+HIGHLIGHT = {"muraddır", "polşaya", "yorğun", "ailəsindən", "səbirsizliklə", "sual", "ailəmi",
+             "instagram-da", "ailə", "birləşməsi", "video", "elxan", "mesaj", "sənədləri",
+             "müraciət", "düzgün", "məlumat", "azpol", "polşada"}
 
 # Subtitle cues are cut at sentence punctuation and at most this many words
 MAX_WORDS = 5
 
-# SFX cues (seconds on the video timeline) — used by build_audio.py.
-# Optional third value = duration (for "typing").
-WHOOSH = [(t - 0.2) for t in (14.0, 24.7, 32.8, 46.6, 54.6)]
-SFX = [("whoosh", t) for t in WHOOSH] + [
-    ("door", 3.9), ("keys", 6.2), ("jacket", 7.6), ("sofa", 8.9),
-    ("call_ring", 17.0), ("call_end", 23.0),
-    ("scroll", 25.3), ("scroll", 26.6),
-    ("typing", 31.25, 1.1), ("pop", 31.2),
-    ("tap", 33.7), ("tap", 34.8),
-    ("typing", 35.5, 1.75), ("send", 37.3), ("vibrate", 39.3), ("receive", 39.3),
-    ("typing", 39.65, 1.8), ("send", 41.5), ("vibrate", 43.3), ("receive", 43.3),
-    ("paper", 47.6), ("paper", 49.2), ("keyboard", 50.3),
-    ("typing", 54.9, 2.2), ("phone_down", 57.6), ("pop", 60.5),
-]
-# The character-free version (InfoVideo) uses UI-style sounds
-SFX_INFO = [("whoosh", t) for t in WHOOSH] + [
-    ("pop", 1.0), ("pop", 4.6), ("pop", 9.9),
-    ("call_ring", 15.0), ("typing", 19.8, 2.3), ("pop", 22.4),
-    ("scroll", 25.3), ("scroll", 26.6), ("typing", 31.25, 1.1),
-    ("tap", 33.7), ("tap", 34.8),
-    ("typing", 35.5, 1.75), ("send", 37.3), ("receive", 39.3),
-    ("typing", 39.65, 1.8), ("send", 41.5), ("receive", 43.3),
-    ("tick", 47.8), ("tick", 49.1), ("tick", 50.4), ("tick", 51.7),
-    ("typing", 54.9, 2.2), ("pop", 60.5),
-]
+# SFX cues as (name, scene index, seconds into that scene[, duration]).
+def _abs(cues):
+    out = [("whoosh", SCENES[i][1] - 0.2) for i in range(1, 6)]
+    for c in cues:
+        out.append((c[0], round(SCENES[c[1]][1] + c[2], 3)) + tuple(c[3:]))
+    return out
+
+SFX = _abs([
+    ("door", 0, 3.9), ("keys", 0, 6.2), ("jacket", 0, 7.6), ("sofa", 0, 8.9),
+    ("call_ring", 1, 3.0), ("call_end", 1, 9.0),
+    ("scroll", 2, 0.6), ("scroll", 2, 1.9), ("pop", 2, 6.5), ("typing", 2, 6.55, 1.1),
+    ("tap", 3, 0.9), ("tap", 3, 2.0), ("typing", 3, 2.7, 1.75), ("send", 3, 4.5),
+    ("vibrate", 3, 6.5), ("receive", 3, 6.5), ("typing", 3, 6.85, 1.8), ("send", 3, 8.7),
+    ("vibrate", 3, 10.5), ("receive", 3, 10.5),
+    ("paper", 4, 1.0), ("paper", 4, 2.6), ("keyboard", 4, 3.7),
+    ("typing", 5, 0.3, 2.2), ("phone_down", 5, 3.0), ("pop", 5, 5.75),
+])
+SFX_INFO = _abs([
+    ("pop", 0, 0.4), ("pop", 0, 4.6), ("pop", 0, 9.3),
+    ("call_ring", 1, 1.0), ("typing", 1, 5.8, 2.3), ("pop", 1, 8.4),
+    ("scroll", 2, 0.6), ("scroll", 2, 1.9), ("typing", 2, 6.55, 1.1),
+    ("tap", 3, 0.9), ("tap", 3, 2.0), ("typing", 3, 2.7, 1.75), ("send", 3, 4.5),
+    ("receive", 3, 6.5), ("typing", 3, 6.85, 1.8), ("send", 3, 8.7), ("receive", 3, 10.5),
+    ("tick", 4, 1.2), ("tick", 4, 2.5), ("tick", 4, 3.8), ("tick", 4, 5.1),
+    ("typing", 5, 0.3, 2.2), ("pop", 5, 5.75),
+])
 # ---------------------------------------------------------------- END CONFIG
 
 
-def map_time(t):
-    """Original VO time -> video time."""
-    for s, e, p in VO_SEGMENTS:
-        if s - 1e-6 <= t < e + 1e-6:
-            return p + (t - s)
+def map_time(t, f):
+    """Source VO time in file f -> video time."""
+    for ff, st, en, p in VO_SEGMENTS:
+        if ff == f and st - 1e-6 <= t < en + 1e-6:
+            return p + (t - st)
     return None
 
 
@@ -86,13 +84,15 @@ def clean(w):
 
 
 def main():
-    words = json.loads((ROOT / VO_WORDS).read_text())["words"]
     spoken = []
+    words = []
+    for f, (_, wfile) in VO_FILES.items():
+        words += [dict(w, file=f) for w in json.loads((ROOT / wfile).read_text())["words"]]
     for w in words:
         txt = w["text"]
         if txt.startswith("[") or txt.endswith("]") or w["type"] != "word":
             continue
-        st, en = map_time(w["start"]), map_time(min(w["end"], w["start"] + 1.0))
+        st, en = map_time(w["start"], w["file"]), map_time(min(w["end"], w["start"] + 1.0), w["file"])
         if st is None or en is None:
             continue
         spoken.append({"text": txt, "start": round(st, 3), "end": round(en, 3),
@@ -126,11 +126,10 @@ def main():
         "fps": FPS,
         "totalSeconds": TOTAL,
         "scenes": [{"id": i, "start": s, "end": e} for i, s, e in SCENES],
-        "vo": [{"srcStart": s, "srcEnd": e, "at": p} for s, e, p in VO_SEGMENTS],
+        "vo": [{"file": VO_FILES[f][0], "srcStart": s, "srcEnd": e, "at": p} for f, s, e, p in VO_SEGMENTS],
         "subtitles": subs,
         "sfx": [dict(name=c[0], at=c[1], dur=(c[2] if len(c) > 2 else None)) for c in SFX],
         "sfxInfo": [dict(name=c[0], at=c[1], dur=(c[2] if len(c) > 2 else None)) for c in SFX_INFO],
-        "voFile": VO_FILE,
     }
     (ROOT / "src/timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1))
 

@@ -7,10 +7,11 @@ import { ReelsFeed } from "./components/instagram/Reels";
 import { Avatar } from "./components/instagram/Icons";
 import { Caret, Logo, typed } from "./components/Overlay";
 import { Phone, SCREEN_W } from "./components/Phone";
-import { CHECKLIST, ELXAN, ENDING, REEL_TEXT } from "./content";
+import { CHECKLIST, DM_MESSAGES, ELXAN, ENDING, REEL_TEXT } from "./content";
 import { DM_SCHEDULE } from "./scenes/Scene04_InstagramDM";
 import { reelScroll } from "./scenes/Scene03_InstagramReel";
 import { BRAND, FONT, FONT_DISPLAY, kf, prog } from "./theme";
+import { EMOJI_FONT, HighlightWord } from "./components/Highlight";
 
 /**
  * Character-free version: kinetic Azerbaijani captions on top (word-by-word, key words
@@ -62,7 +63,7 @@ const TopBar: React.FC<{ theme: Theme; step: number; t: number }> = ({ theme, st
     </div>
     <div style={{ position: "absolute", top: 254, right: 150, display: "flex", gap: 10 }}>
       {STEP_LABELS.map((l, i) => {
-        const done = i + 1 < step || (i + 1 === step && t > 54.6);
+        const done = i + 1 < step || (i + 1 === step && t > timeline.scenes[5].start);
         const active = i + 1 === step;
         return (
           <div
@@ -105,7 +106,7 @@ const Kinetic: React.FC<{ theme: Theme; t: number; frame: number }> = ({ theme, 
   if (!cue) return null;
   const out = interpolate(t, [cue.end, cue.end + 0.2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", top: 340, left: 70, right: 150, minHeight: 230, fontFamily: FONT, fontWeight: 700, fontSize: 66, lineHeight: 1.22, color: theme.ink, opacity: out }}>
+    <div style={{ position: "absolute", top: 340, left: 70, right: 150, minHeight: 230, fontFamily: EMOJI_FONT, fontWeight: 700, fontSize: 64, lineHeight: 1.32, color: theme.ink, opacity: out }}>
       {cue.words.map((w, i) => {
         const shown = t >= w.s;
         const age = (t - w.s) * 30;
@@ -114,24 +115,7 @@ const Kinetic: React.FC<{ theme: Theme; t: number; frame: number }> = ({ theme, 
         const word = w.t.replace("...", "…");
         if (!shown) return <span key={i} style={{ opacity: 0 }}>{word} </span>;
         if (w.hl) {
-          // highlighted key word: red chip + selection handles
-          return (
-            <span key={i} style={{ display: "inline-block", position: "relative", marginRight: 16, transform: `scale(${0.85 + 0.15 * appear})`, transformOrigin: "left center" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "0 14px 4px 10px", borderRadius: 14, background: BRAND.red, color: "#fff" }}>
-                <span style={{ width: 30, height: 30, borderRadius: 8, background: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ width: 12, height: 12, borderRadius: 3, background: BRAND.red }} />
-                </span>
-                {word}
-              </span>
-              {appear < 1 || current ? (
-                <span style={{ position: "absolute", inset: -6, border: `3px solid ${theme === DARK ? "#7FB2FF" : "#2F6FEB"}`, borderRadius: 6, opacity: current ? 1 : 0 }}>
-                  {[[-7, -7], [-7, "auto"], ["auto", -7], ["auto", "auto"]].map(([l, tp], k) => (
-                    <span key={k} style={{ position: "absolute", width: 12, height: 12, borderRadius: 6, background: "#fff", border: "3px solid #2F6FEB", left: l === "auto" ? undefined : (l as number), right: l === "auto" ? -7 : undefined, top: tp === "auto" ? undefined : (tp as number), bottom: tp === "auto" ? -7 : undefined }} />
-                  ))}
-                </span>
-              ) : null}
-            </span>
-          );
+          return <HighlightWord key={i} word={word} appear={appear} dark={theme === DARK} index={i} />;
         }
         return (
           <span key={i} style={{ display: "inline-block", marginRight: 16, opacity: current ? 1 : 0.5 + 0.5 * appear * 0.2, transform: `translateY(${(1 - appear) * 14}px)` }}>
@@ -139,7 +123,6 @@ const Kinetic: React.FC<{ theme: Theme; t: number; frame: number }> = ({ theme, 
           </span>
         );
       })}
-      {Math.floor(frame / 10) % 2 === 0 && <Caret frame={frame} />}
     </div>
   );
 };
@@ -280,17 +263,31 @@ const Section2: React.FC<{ local: number; theme: Theme }> = ({ local, theme }) =
   );
 };
 
-/** Phone placed in the card area (no hands — character-free) */
-const PhoneCard: React.FC<{ local: number; zoom?: number; focusY?: number; children: React.ReactNode }> = ({ local, zoom = 1, focusY = 0, children }) => {
+/** Phone placed in the card area (no hands — character-free). Always fully visible. */
+const PHONE_SCALE_INFO = 0.98;
+const PhoneCard: React.FC<{ local: number; children: React.ReactNode }> = ({ local, children }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: local, fps, config: { damping: 15, stiffness: 110 } });
-  const scale = 1.02;
   return (
-    <div style={{ position: "absolute", top: 600, left: 0, right: 140, height: 860, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: (940 - 414 * scale) / 2, top: 10 - focusY, transform: `translateY(${(1 - s) * 120}px) scale(${zoom})`, transformOrigin: `50% ${focusY + 430}px`, opacity: Math.min(1, s * 1.4) }}>
-        <Phone scale={scale}>{children}</Phone>
+    <div style={{ position: "absolute", top: 598, left: (940 - 414 * PHONE_SCALE_INFO) / 2, transform: `translateY(${(1 - s) * 120}px) rotate(${(1 - s) * 4}deg)`, opacity: Math.min(1, s * 1.4) }}>
+      <Phone scale={PHONE_SCALE_INFO}>{children}</Phone>
+    </div>
+  );
+};
+
+/** "Zoom" on typing without cropping the phone: a magnified copy of the input text. */
+const TypingLens: React.FC<{ local: number }> = ({ local }) => {
+  const m = [0, 2].map((i) => ({ s: DM_SCHEDULE[i].typeStart, e: DM_SCHEDULE[i].at, text: DM_MESSAGES[i].text }));
+  const cur = m.find((x) => local >= x.s - 4 && local <= x.e + 6);
+  if (!cur) return null;
+  const k = Math.min(prog(local, cur.s - 4, cur.s + 4), 1 - prog(local, cur.e, cur.e + 6));
+  const p = (local - cur.s) / Math.max(1, cur.e - cur.s - 4);
+  const shown = cur.text.slice(0, Math.max(0, Math.floor(Math.min(1, p) * cur.text.length)));
+  return (
+    <div style={{ position: "absolute", left: 80, right: 170, top: 1180, transform: `scale(${0.85 + 0.15 * k})`, opacity: k, transformOrigin: "50% 100%" }}>
+      <div style={{ background: "#1C2026", border: "2px solid rgba(255,255,255,0.14)", borderRadius: 30, padding: "22px 28px", color: "#fff", fontFamily: FONT, fontSize: 30, fontWeight: 500, lineHeight: 1.35, boxShadow: "0 24px 60px rgba(0,0,0,0.5)", maxHeight: 200, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+        <span>{shown.slice(-120)}<Caret frame={local} color="#8FA2FF" /></span>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 120, background: "linear-gradient(transparent, rgba(0,0,0,0))" }} />
     </div>
   );
 };
@@ -299,10 +296,10 @@ const Section3: React.FC<{ local: number; theme: Theme; frame: number }> = ({ lo
   const chipIn = prog(local, 196, 206);
   return (
     <>
-      <PhoneCard local={local} zoom={kf(local, [[0, 1], [80, 1], [190, 1.08]])} focusY={kf(local, [[0, 0], [80, 0], [190, 160]])}>
+      <PhoneCard local={local}>
         <ReelsFeed scroll={reelScroll(local)} frame={local} />
       </PhoneCard>
-      <div style={{ position: "absolute", top: 1330, left: 70, right: 150, display: "flex", justifyContent: "center", opacity: chipIn, transform: `scale(${0.9 + 0.1 * chipIn})` }}>
+      <div style={{ position: "absolute", top: 1400, left: 70, right: 150, display: "flex", justifyContent: "center", opacity: chipIn, transform: `scale(${0.9 + 0.1 * chipIn})` }}>
         <div style={{ background: BRAND.navy, color: "#fff", borderRadius: 18, padding: "14px 24px", fontFamily: FONT, fontWeight: 700, fontSize: 32, borderLeft: `8px solid ${BRAND.red}`, boxShadow: "0 16px 40px rgba(16,44,80,0.3)" }}>
           {typed(REEL_TEXT.title + " — " + REEL_TEXT.subtitle, local, 196, 34)}
         </div>
@@ -314,10 +311,9 @@ const Section3: React.FC<{ local: number; theme: Theme; frame: number }> = ({ lo
 const Section4: React.FC<{ local: number }> = ({ local }) => {
   const profileX = (1 - prog(local, 27, 39)) * SCREEN_W;
   const dmX = (1 - prog(local, 66, 76)) * SCREEN_W;
-  const typingZoom = (s: number, e: number) => (local >= s - 8 && local <= e + 10 ? kf(local, [[s - 8, 0], [s + 4, 1], [e, 1], [e + 10, 0]]) : 0);
-  const tz = Math.max(typingZoom(DM_SCHEDULE[0].typeStart, DM_SCHEDULE[0].at), typingZoom(DM_SCHEDULE[2].typeStart, DM_SCHEDULE[2].at));
   return (
-    <PhoneCard local={local} zoom={kf(local, [[0, 1], [66, 1], [90, 1.06]]) + tz * 0.32} focusY={kf(local, [[0, 0], [66, 0], [90, 60]]) + tz * 300}>
+    <>
+    <PhoneCard local={local}>
       {local < 40 && <ReelsFeed scroll={2} frame={local + 243} />}
       {local >= 27 && local < 78 && (
         <div style={{ position: "absolute", inset: 0, transform: `translateX(${profileX}px)` }}>
@@ -330,11 +326,13 @@ const Section4: React.FC<{ local: number }> = ({ local }) => {
         </div>
       )}
     </PhoneCard>
+    <TypingLens local={local} />
+    </>
   );
 };
 
 const Section5: React.FC<{ local: number; theme: Theme }> = ({ local, theme }) => {
-  const tickAt = [47.8, 49.1, 50.4, 51.7].map((t) => Math.round((t - 46.6) * 30));
+  const tickAt = [1.2, 2.5, 3.8, 5.1].map((t) => Math.round(t * 30));
   return (
     <Card theme={theme} local={local} h={640}>
       <CardHeader title={CHECKLIST.title} theme={theme} right={`${tickAt.filter((f) => local >= f).length}/4`} />
@@ -360,9 +358,9 @@ const Section5: React.FC<{ local: number; theme: Theme }> = ({ local, theme }) =
 };
 
 const Section6: React.FC<{ local: number; theme: Theme }> = ({ local, theme }) => {
-  const brand = prog(local, 166, 180);
-  const logoReveal = prog(local, 176, 200);
-  const sloganIn = prog(local, 234, 248);
+  const brand = prog(local, 160, 172);
+  const logoReveal = prog(local, 170, 190);
+  const sloganIn = prog(local, 200, 214);
   return (
     <>
       <div style={{ opacity: 1 - brand }}>
@@ -441,8 +439,8 @@ export const InfoVideo: React.FC = () => {
         <Sequence from={Math.round(sec.start * fps)} durationInFrames={Math.round((sec.end - sec.start) * fps) + 1} layout="none">
           {content}
         </Sequence>
-        {idx < 5 || local < 166 ? <Kinetic theme={theme} t={t} frame={frame} /> : null}
-        {(idx < 5 || local < 166) && <BottomPill theme={theme} frame={frame} />}
+        {idx < 5 || local < 160 ? <Kinetic theme={theme} t={t} frame={frame} /> : null}
+        {(idx < 5 || local < 160) && <BottomPill theme={theme} frame={frame} />}
       </AbsoluteFill>
       {timeline.scenes.slice(1).map((s) => (
         <Sequence key={s.id} from={Math.round(s.start * fps) - 6} durationInFrames={13}>

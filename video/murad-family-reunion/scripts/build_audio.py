@@ -17,7 +17,6 @@ rng = np.random.default_rng(7)
 TL = json.loads((ROOT / "src/timeline.json").read_text())
 N = int(TL["totalSeconds"] * SR)
 AUDIO = ROOT / "public/assets/audio"
-VO_SRC = ROOT / TL["voFile"]
 
 
 def load_mono(path):
@@ -246,9 +245,12 @@ def build_music():
 
 
 def main():
-    vo_src = load_mono(VO_SRC)
     vo = np.zeros(N)
+    cache = {}
     for seg in TL["vo"]:
+        if seg["file"] not in cache:
+            cache[seg["file"]] = load_mono(ROOT / seg["file"])
+        vo_src = cache[seg["file"]]
         a, b = int(seg["srcStart"] * SR), min(len(vo_src), int(seg["srcEnd"] * SR))
         piece = vo_src[a:b].copy()
         f = int(0.015 * SR)  # tiny fades to avoid clicks at cut points

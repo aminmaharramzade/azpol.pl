@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import timeline from "../timeline.json";
 import { BRAND, FONT, FONT_DISPLAY } from "../theme";
+import { EMOJI_FONT, emojiFor } from "./Highlight";
 
 /** Burned-in Azerbaijani subtitles (from timeline.json). Hidden while on-screen text covers the same line. */
 export const Subtitles: React.FC<{ hideFrom?: number; y?: number; raiseUntil?: number }> = ({ hideFrom, y: baseY = 1420, raiseUntil = 0 }) => {
@@ -37,6 +38,7 @@ export const Subtitles: React.FC<{ hideFrom?: number; y?: number; raiseUntil?: n
           {cue.words.map((w, i) => (
             <span key={i} style={{ color: w.hl ? "#FF4A58" : undefined }}>
               {w.t.replace("...", "…")}
+              {w.hl && emojiFor(w.t) ? <span style={{ fontFamily: EMOJI_FONT, marginLeft: 6 }}>{emojiFor(w.t)}</span> : null}
               {i < cue.words.length - 1 ? " " : ""}
             </span>
           ))}
