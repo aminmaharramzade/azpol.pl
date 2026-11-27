@@ -1,0 +1,26 @@
+AZPOL.PL — Muradın ailəsinə qovuşmaq hekayəsi
+Voice-over (Azərbaycan dili)
+
+Səs: ElevenLabs "Arif - Azerbaijani Narrator" (voice_id ZQJv3hwvRAIC7fvWZ1Qr), model eleven_v3, take A (59,6 san.)
+Fayl: public/assets/audio/vo_elevenlabs_take_a.mp3  (videoda: public/assets/audio/vo_placed.wav)
+
+--- Mətn ---
+
+Bu, Muraddır. O, işləmək üçün Polşaya gəlmişdi.
+Hər gün işdən yorğun qayıdırdı. Amma onun üçün ən çətin olan iş yorğunluğu deyildi. Ailəsindən uzaqda yaşamaq idi.
+
+Hər axşam həyat yoldaşı ilə danışır, uşağını görmək üçün səbirsizliklə gözləyirdi. Amma bir sual onu daim düşündürürdü: Ailəmi Polşaya necə gətirə bilərəm?
+
+Bir gün Instagram-da qarşısına ailə birləşməsi haqqında məlumatlandırıcı video çıxdı. Murad diqqətlə baxmağa başladı.
+
+O, Elxan Niftəliyevin profilinə daxil oldu, mesaj yazdı və öz vəziyyətini izah etdi. Elxanla əlaqə saxlayaraq ailə birləşməsi prosesi haqqında daha ətraflı məlumat almağa başladı.
+
+Murad öz vəziyyətinə uyğun məlumatları öyrənməyə, lazımi sənədləri toplamağa və müraciət prosesini anlamağa başladı.
+
+Bəzən insanın həyatını dəyişən şey, sadəcə qarşısına çıxan düzgün məlumat olur.
+
+AZPOL.PL — Polşada, öz dilimizdə.
+
+--- ElevenLabs-a göndərilən prompt (səs istiqaməti teqləri ilə) ---
+
+[warmly] [softly] Bu, Muraddır. O, işləmək üçün Polşaya gəlmişdi. [pause] Hər gün işdən yorğun qayıdırdı. Amma onun üçün ən çətin olan iş yorğunluğu deyildi... [sad] Ailəsindən uzaqda yaşamaq idi. [pause] [warmly] Hər axşam həyat yoldaşı ilə danışır, uşağını görmək üçün səbirsizliklə gözləyirdi. Amma bir sual onu daim düşündürürdü: [softly] Ailəmi Polşaya necə gətirə bilərəm? [pause] [curious] Bir gün Instagram-da qarşısına ailə birləşməsi haqqında məlumatlandırıcı video çıxdı. Murad diqqətlə baxmağa başladı. [pause] [warmly] O, Elxan Niftəliyevin profilinə daxil oldu, mesaj yazdı və öz vəziyyətini izah etdi. Elxanla əlaqə saxlayaraq ailə birləşməsi prosesi haqqında daha ətraflı məlumat almağa başladı. [pause] Murad öz vəziyyətinə uyğun məlumatları öyrənməyə, lazımi sənədləri toplamağa və müraciət prosesini anlamağa başladı. [long pause] [softly] Bəzən insanın həyatını dəyişən şey... sadəcə qarşısına çıxan düzgün məlumat olur. [pause] [warmly] AZPOL.PL — Polşada, öz dilimizdə.
